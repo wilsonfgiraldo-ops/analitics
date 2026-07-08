@@ -81,6 +81,9 @@ import { RequireOrg } from "./app/guards/RequireOrg";
 import CrearOrganizacion from "./features/auth/CrearOrganizacion";
 import AceptarInvitacion from "./features/auth/AceptarInvitacion";
 import Administracion from "./features/administracion/Administracion";
+import DatosList from "./features/datos/DatosList";
+import ImportWizard from "./features/datos/ImportWizard";
+import DatasetDetail from "./features/datos/DatasetDetail";
 
 export default function App() {
   return (
@@ -122,6 +125,11 @@ export default function App() {
             {/* Support */}
             <Route path="/support-tickets" element={<TicketList />} />
             <Route path="/support-ticket-reply" element={<TicketReply />} />
+
+            {/* Datos (Sprint 3) */}
+            <Route path="/datos" element={<DatosList />} />
+            <Route path="/datos/importar" element={<ImportWizard />} />
+            <Route path="/datos/:id" element={<DatasetDetail />} />
 
             {/* Administración (Sprint 2) */}
             <Route path="/administracion" element={<Administracion />} />
