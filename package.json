@@ -15,7 +15,10 @@
     "db:reset": "supabase db reset",
     "db:diff": "supabase db diff",
     "db:lint": "supabase db lint",
-    "functions:serve": "supabase functions serve"
+    "db:link": "supabase link --project-ref ovxxrihrzklnwtatrfem",
+    "db:push": "supabase db push",
+    "functions:serve": "supabase functions serve",
+    "functions:deploy": "supabase functions deploy"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.16",
