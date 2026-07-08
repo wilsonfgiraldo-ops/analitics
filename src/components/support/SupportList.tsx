@@ -180,7 +180,9 @@ const SupportTicketsList: React.FC = () => {
     const sorted = [...filteredTickets];
     if (sortBy) {
       sorted.sort((a, b) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- componente demo del template (se retira al cerrar el MVP)
         let valA: any = a[sortBy as keyof Ticket];
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- componente demo del template (se retira al cerrar el MVP)
         let valB: any = b[sortBy as keyof Ticket];
         if (sortBy === "date") {
           const parse = (v: string) =>

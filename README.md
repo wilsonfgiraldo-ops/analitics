@@ -1,184 +1,80 @@
-# TailAdmin Pro - React.js (v2.2.2)
-
-[TailAdmin](https://tailadmin.com) is a modern, responsive, and customizable admin dashboard template built using Tailwind CSS and React.js. It is designed to help developers build beautiful and functional dashboards quickly and easily.
-
-## Quick Links
-
-- [✨ Visit Website](https://tailadmin.com)
-- [📄 Documentation](https://tailadmin.com/docs)
-- [⬇️ Download](https://tailadmin.com/download)
-- [🌐 Live Site](https://react-demo.tailadmin.com)
-
-## Installation
-
-### Prerequisites
-
-To get started with TailAdmin, ensure you have the following prerequisites installed and set up:
-
-- Node.js 18.x or later (recommended to use Node.js 20.x or later)
-
-### Getting Started
-
-1. Install dependencies:
-
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-   > Use the `--legacy-peer-deps` flag if you encounter peer-deps error during installation.
-
-2. Start the development server:
-
-   ```bash
-   npm start
-   # or
-   yarn start
-   ```
-
-   Runs the app in the development mode.\
-   Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-## Changelog
-
-### Version 2.2.2 - [December 29, 2025]
-
-- Added date range picker to Statistics Chart component
-- Responsive date picker: icon-only on mobile, full input on desktop
-- Fixed flatpickr calendar positioning on mobile devices
-- Improved calendar popup border styling in light mode
-
-### Version 2.2.1 - [October 08, 2025]
-
-- Update Tooltip design and use floating-ui/react for better usability
-- Update Popover design and use floating-ui/react for better usability
-- Fixed reported minor bugs and UI issues
-
-### Version 2.2.0 - [July 30, 2025]
-
-- Fixed reported minor bugs and UI issues
-- Updated packages
-
-#### 🧭 **Logistics Dashboard** – _Added_
-
-- Redesigned logistics dashboard interface
-- Delivery activity table
-- Delivery tracking timeline
-- Total revenue earned chart
-
-#### 🛍️ **E-commerce Pages** – _Added_
-
-- **Products**:
-
-  - Product list table
-  - Add product form
-
-- **Invoices**:
-
-  - Invoice list table
-  - Single invoice view
-  - View invoice modal
-  - Create invoice form
-
-- **Transactions**:
-
-  - Transaction list table
-  - Single transaction detail view
-
-#### 🧠 **AI Assistant Suite (New App Example)** – _Newly Added_
-
-- Text generator
-- Image generator
-- Code generator
-- Video generator
-
-#### 🔑 **API Key Management** – _Newly Added_
-
-- API key dashboard
-- API key table view
-- Add API key modal
-
-#### 🔌 **Integrations (Pages)** – _Newly Added_
-
-- Integration cards UI
-- Integration details modal
-- Add integration modal
-- Integration settings modal
-- Delete integration confirmation modal
-
-### ⚙️ **Support (New App Example)** – _Newly Added_
-
-- Support ticket list page
-- Support ticket reply interface
-
-#### 📊 **Charts & Visuals** - _Imporoved_
-
-- New bar chart design added
-
-### Version 2.1.2 - [Jun 02, 2025]
-
-#### Update Overview
-
-- Basic Table 3 Dropdown (cropped) update
-- Popover and Tooltip component overflow (cropped) issue update
-
-### Version 2.1.1 - [March 25, 2025]
-
-- Upgraded to React 19
-- Included overrides for packages to prevent peer dependency errors.
-- Migrated from react-flatpickr to flatpickr package for React 19 support
-
-### Version 2.1.0 - [March 10, 2025]
-
-#### Update Overview
-
-- Added new dashboard design for saas product.
-- New Metrics card
-- Product performance tab with charts
-
-### Version 2.0.1 - [February 27, 2025]
-
-#### Update Overview
-
-- Upgraded to Tailwind CSS v4 for better performance and efficiency.
-- Updated class usage to match the latest syntax and features.
-- Replaced deprecated class and optimized styles.
-
-#### Next Steps
-
-- Run npm install or yarn install to update dependencies.
-- Check for any style changes or compatibility issues.
-- Refer to the Tailwind CSS v4 [Migration Guide](https://tailwindcss.com/docs/upgrade-guide) on this release. if needed.
-- This update keeps the project up to date with the latest Tailwind improvements. 🚀
-
-### Version 2.0.0 - [February 2025]
-
-A major update with comprehensive redesign and modern React patterns implementation.
-
-#### Major Improvements
-
-- Complete UI redesign with modern React patterns
-- New features: collapsible sidebar, chat, and calendar
-- Improved performance and accessibility
-- Updated data visualization using ApexCharts
-
-#### Key Features
-
-- Redesigned dashboards (Ecommerce, Analytics, Marketing, CRM)
-- Enhanced navigation with React Router integration
-- Advanced tables with sorting and filtering
-- Calendar with drag-and-drop support
-- New UI components and improved existing ones
-
-#### Breaking Changes
-
-- Updated sidebar component API
-- Migrated charts to ApexCharts
-- Revised authentication system
-
-[Read more](https://tailadmin.com/docs/update-logs/react) on the changelog.
-
-## License
-
-Refer to our [LICENSE](https://tailadmin.com/license) page for more information.
+# SOLTEC Analytics
+
+Plataforma SaaS multi-tenant de inteligencia de negocios, analítica y consolidación de información. Genérica y adaptable a cualquier industria.
+
+- **Especificación de producto y arquitectura:** [`docs/`](docs/README.md) (empieza por el índice).
+- **Plan de construcción:** [`docs/12-plan-implementacion-mvp.md`](docs/12-plan-implementacion-mvp.md).
+- **Guía para trabajar en el repo (Claude Code):** [`CLAUDE.md`](CLAUDE.md).
+
+## Stack
+
+| Capa | Tecnología |
+|------|-----------|
+| Frontend | React 19 · TypeScript · Vite · TailAdmin Pro · Tailwind CSS v4 |
+| Estado | TanStack Query (servidor) · Zustand (UI) |
+| Backend | Supabase — PostgreSQL 15 · Auth · RLS · Storage · Realtime · Edge Functions (Deno) |
+| Infra | Vercel · GitHub Actions · Resend · Docker (local) |
+| Pagos | Capa multi-pasarela (Stripe en MVP; Wompi/Mercado Pago/PayPal/ePayco después) |
+
+## Requisitos
+
+- Node.js 20+ (recomendado 22)
+- [Supabase CLI](https://supabase.com/docs/guides/cli) (instalación nativa recomendada; también disponible como devDependency)
+- Docker Desktop (para el stack Supabase local)
+
+## Puesta en marcha local
+
+```bash
+# 1. Dependencias
+npm install            # usa --legacy-peer-deps si hay errores de peer-deps
+
+# 2. Backend local (PostgreSQL + Auth + Storage + Edge Functions en Docker)
+npm run db:start       # imprime la API URL y la anon key
+
+# 3. Variables de entorno
+cp .env.example .env   # pega la URL y la anon key que imprimió db:start
+
+# 4. Frontend
+npm run dev            # http://localhost:5173
+```
+
+Supabase Studio local queda en http://localhost:54323 y el buzón de correo de prueba (Inbucket) en http://localhost:54324.
+
+## Scripts
+
+| Script | Qué hace |
+|--------|----------|
+| `npm run dev` | Servidor de desarrollo Vite |
+| `npm run build` | `tsc -b && vite build` — **type-check** + bundle (no hay dev type-check) |
+| `npm run lint` | ESLint |
+| `npm test` | Pruebas unitarias (Vitest) |
+| `npm run db:start` / `db:stop` | Levanta / detiene el stack Supabase local |
+| `npm run db:reset` | Reaplica migraciones + `seed.sql` desde cero |
+| `npm run db:diff` | Genera una migración a partir de cambios del esquema |
+| `npm run db:lint` | Linter del esquema SQL |
+| `npm run functions:serve` | Sirve las Edge Functions localmente |
+
+## Estructura
+
+```
+src/
+├── app/            # composición: providers (router y guards en Sprint 1)
+├── features/       # módulos de negocio (ver src/features/README.md)
+├── components/     # ui/ = design system TailAdmin; pages/ demo = catálogo de referencia
+├── lib/            # supabaseClient, queryClient, i18n, env, result
+├── context/        # ThemeContext, SidebarContext (+ TenantContext en Sprint 1)
+├── layout/         # AppLayout, AppSidebar
+supabase/
+├── migrations/     # esquema versionado (única vía de cambios de BD)
+├── functions/      # Edge Functions (Deno) + _shared/
+└── seed.sql        # datos base idempotentes
+tests/
+├── rls/            # aislamiento multi-tenant (pgTAP) — Sprint 1
+└── e2e/            # Playwright — Sprint 4
+```
+
+## Flujo de trabajo
+
+- Cambios de base de datos **solo** por archivos en `supabase/migrations/` (nunca a mano en un entorno). Genera migraciones con `npm run db:diff`.
+- Todo código nuevo nace en `src/features/`; las páginas demo de TailAdmin no se editan, se usan como referencia visual.
+- Ramas por trabajo → PR contra `main`; CI (lint, build, test, migraciones) debe pasar en verde.

@@ -183,11 +183,11 @@ const DeliveryActivityTable: React.FC = () => {
   };
 
   const getPaginatedRows = (): Row[] => {
-    let sorted: Row[] = [...rows];
+    const sorted: Row[] = [...rows];
     if (sort.column) {
       sorted.sort((a: Row, b: Row) => {
-        let valA = a[sort.column as keyof Row];
-        let valB = b[sort.column as keyof Row];
+        const valA = a[sort.column as keyof Row];
+        const valB = b[sort.column as keyof Row];
         if (sort.column === "arrival") {
           return (
             (Number(new Date(valA)) - Number(new Date(valB))) *

@@ -27,5 +27,10 @@
   "include": [
     "src",
     "**/*.ts"
+  ],
+  "exclude": [
+    "supabase",
+    "dist",
+    "node_modules"
   ]
 }

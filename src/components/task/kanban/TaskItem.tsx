@@ -33,6 +33,7 @@ const TaskItem: React.FC<TaskItemProps> = ({
       };
     },
     drop: () => ({ name: task.status }),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- componente demo del template (se retira al cerrar el MVP)
     hover(item: any, monitor) {
       if (!ref.current) {
         return;

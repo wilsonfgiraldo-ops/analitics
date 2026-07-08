@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancela ejecuciones antiguas de la misma rama/PR.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Frontend: lint + type-check (vía build) + pruebas unitarias.
+  # Gate principal y rápido de cada PR.
+  # ---------------------------------------------------------------------------
+  frontend:
+    name: Frontend (lint · build · test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check + build
+        run: npm run build
+
+      - name: Pruebas unitarias
+        run: npm test
+
+  # ---------------------------------------------------------------------------
+  # Base de datos: valida que TODAS las migraciones apliquen desde cero + seed.
+  # Es la garantía de "el esquema siempre migra limpio" (docs/12 §0.3).
+  # ---------------------------------------------------------------------------
+  database:
+    name: Migraciones (aplican desde cero)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Levantar stack local (aplica migraciones + seed)
+        run: supabase start -x studio,inbucket,imgproxy,edge-runtime,logflare,vector
+
+      - name: Lint del esquema
+        run: supabase db lint --level warning
+
+      # (Sprint 1+) Suite de aislamiento multi-tenant:
+      # - name: Pruebas RLS
+      #   run: supabase test db
+
+      - name: Detener stack
+        if: always()
+        run: supabase stop

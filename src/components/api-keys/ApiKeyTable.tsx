@@ -51,7 +51,7 @@ export default function ApiKeyTable() {
       await navigator.clipboard.writeText(apiKey.value);
       setCopiedId(apiKey.id);
       setTimeout(() => setCopiedId(null), 1500);
-    } catch (e) {
+    } catch {
       // Optionally handle error
     }
   };
