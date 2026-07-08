@@ -65,5 +65,10 @@ secret = "env(SUPABASE_AUTH_AZURE_SECRET)"
 enabled = true
 policy = "oneshot"
 
+# health/ping es un smoke test público (sin JWT). Las demás funciones validan
+# el JWT del usuario internamente (getUser), así que mantienen verify_jwt.
+[functions.health]
+verify_jwt = false
+
 [analytics]
 enabled = false
