@@ -45,6 +45,11 @@ enable_signup = true
 enable_signup = true
 enable_confirmations = false # en local no exigimos confirmación de correo
 
+# Custom Access Token Hook — inyecta org_id/rol/permisos al JWT (mig. 0004).
+[auth.hook.custom_access_token]
+enabled = true
+uri = "pg-functions://postgres/private/custom_access_token_hook"
+
 # Proveedores OAuth — se activan con secretos por entorno (ver .env.example).
 [auth.external.google]
 enabled = false

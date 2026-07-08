@@ -13,9 +13,16 @@ Con **dos tenants sembrados** (A y B) y la matriz completa de roles (Propietario
 
 ## Cómo se ejecuta
 
-`supabase test db` (pgTAP). Los archivos `*.sql` de esta carpeta se registran en la
-configuración de pruebas de Supabase. En CI se activa el paso comentado en
-`.github/workflows/ci.yml` (job `database`).
+`supabase test db` (pgTAP). Los archivos de prueba viven en **`supabase/tests/*.test.sql`**
+(donde el CLI de Supabase los descubre). En CI corren en el job `database` de
+`.github/workflows/ci.yml`.
+
+Pruebas actuales (Sprint 1):
+- `supabase/tests/00_estructura_rls.test.sql` — ninguna tabla `public` sin RLS.
+- `supabase/tests/01_aislamiento_tenant.test.sql` — un tenant no ve datos de otro.
+
+> Esta carpeta (`tests/rls/`) documenta la estrategia; los `.sql` ejecutables
+> están en `supabase/tests/`.
 
 > Regla: cada migración que cree una tabla de negocio debe venir acompañada de
 > su política RLS y su caso en esta suite. Un PR que añade una tabla sin RLS

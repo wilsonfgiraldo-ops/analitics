@@ -58,11 +58,10 @@ jobs:
         run: supabase start -x studio,inbucket,imgproxy,edge-runtime,logflare,vector
 
       - name: Lint del esquema
-        run: supabase db lint --level warning
+        run: supabase db lint --level error
 
-      # (Sprint 1+) Suite de aislamiento multi-tenant:
-      # - name: Pruebas RLS
-      #   run: supabase test db
+      - name: Pruebas RLS (pgTAP) — estructura + aislamiento multi-tenant
+        run: supabase test db
 
       - name: Detener stack
         if: always()
