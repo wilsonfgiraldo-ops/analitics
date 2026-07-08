@@ -34,6 +34,11 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   {
+    icon: <UserCircleIcon />,
+    name: "Administración",
+    path: "/administracion",
+  },
+  {
     icon: <GridIcon />,
     name: "Dashboard",
     subItems: [

@@ -79,6 +79,8 @@ import ApiKeys from "./pages/OtherPage/ApiKeys";
 import { RequireAuth } from "./app/guards/RequireAuth";
 import { RequireOrg } from "./app/guards/RequireOrg";
 import CrearOrganizacion from "./features/auth/CrearOrganizacion";
+import AceptarInvitacion from "./features/auth/AceptarInvitacion";
+import Administracion from "./features/administracion/Administracion";
 
 export default function App() {
   return (
@@ -120,6 +122,9 @@ export default function App() {
             {/* Support */}
             <Route path="/support-tickets" element={<TicketList />} />
             <Route path="/support-ticket-reply" element={<TicketReply />} />
+
+            {/* Administración (Sprint 2) */}
+            <Route path="/administracion" element={<Administracion />} />
 
             {/* Others Page */}
             <Route path="/profile" element={<UserProfiles />} />
@@ -187,6 +192,9 @@ export default function App() {
             {/* fin RequireOrg */}
           </Route>
           {/* fin RequireAuth */}
+
+          {/* Aceptación de invitación (pública) */}
+          <Route path="/aceptar-invitacion" element={<AceptarInvitacion />} />
 
           {/* Auth Layout */}
           <Route path="/signin" element={<SignIn />} />

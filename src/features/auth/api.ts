@@ -81,3 +81,10 @@ export async function fijarOrgActiva(orgId: string): Promise<Result<void>> {
   const { error: refreshError } = await supabase.auth.refreshSession();
   return refreshError ? err(refreshError.message) : ok(undefined);
 }
+
+export async function aceptarInvitacion(token: string): Promise<Result<void>> {
+  const { error } = await supabase.rpc("aceptar_invitacion", { p_token: token });
+  if (error) return err(error.message);
+  await supabase.auth.refreshSession(); // reemite JWT con la nueva membresía/org
+  return ok(undefined);
+}
