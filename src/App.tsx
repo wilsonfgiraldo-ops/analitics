@@ -76,6 +76,9 @@ import TicketList from "./pages/Support/TicketList";
 import TicketReply from "./pages/Support/TicketReply";
 import Integrations from "./pages/OtherPage/Integrations";
 import ApiKeys from "./pages/OtherPage/ApiKeys";
+import { RequireAuth } from "./app/guards/RequireAuth";
+import { RequireOrg } from "./app/guards/RequireOrg";
+import CrearOrganizacion from "./features/auth/CrearOrganizacion";
 
 export default function App() {
   return (
@@ -83,6 +86,12 @@ export default function App() {
       <Router>
         <ScrollToTop />
         <Routes>
+          {/* Rutas protegidas: requieren sesión y organización activa */}
+          <Route element={<RequireAuth />}>
+            {/* Onboarding: crear la primera organización (sin exigir org previa) */}
+            <Route path="/onboarding" element={<CrearOrganizacion />} />
+
+            <Route element={<RequireOrg />}>
           {/* Dashboard Layout */}
           <Route element={<AppLayout />}>
             <Route index path="/" element={<Ecommerce />} />
@@ -174,6 +183,10 @@ export default function App() {
             <Route path="/code-generator" element={<CodeGeneratorPage />} />
             <Route path="/video-generator" element={<VideoGeneratorPage />} />
           </Route>
+            </Route>
+            {/* fin RequireOrg */}
+          </Route>
+          {/* fin RequireAuth */}
 
           {/* Auth Layout */}
           <Route path="/signin" element={<SignIn />} />
