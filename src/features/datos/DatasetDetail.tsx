@@ -5,6 +5,7 @@ import PageMeta from "../../components/common/PageMeta";
 import Button from "../../components/ui/button/Button";
 import { useAuth } from "../auth/useAuth";
 import { listarCampos, muestraDataset, actualizarCampo, eliminarDataset, listarDatasets } from "./api";
+import { autogenerarDashboard } from "../dashboards/api";
 import { TIPOS_CAMPO, type Campo } from "./types";
 
 export default function DatasetDetail() {
@@ -12,9 +13,10 @@ export default function DatasetDetail() {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const { tienePermiso } = useAuth();
+  const { orgId, tienePermiso } = useAuth();
   const puedeEditar = tienePermiso("datos.importar");
   const puedeEliminar = tienePermiso("fuentes.gestionar");
+  const puedeCrearDash = tienePermiso("dashboards.crear");
 
   const dataset = useQuery({
     queryKey: ["datasets"],
@@ -63,6 +65,19 @@ export default function DatasetDetail() {
     },
   });
 
+  const mutDash = useMutation({
+    mutationFn: async () => {
+      if (!orgId) throw new Error("Sin organización activa");
+      const r = await autogenerarDashboard(orgId, id, dataset.data?.nombre ?? "Dashboard");
+      if (!r.ok) throw new Error(r.error);
+      return r.value;
+    },
+    onSuccess: (dashboardId) => {
+      qc.invalidateQueries({ queryKey: ["dashboards"] });
+      navigate(`/dashboards/${dashboardId}`);
+    },
+  });
+
   function borrar() {
     if (confirm(t("datos.confirmar_eliminar"))) mutDel.mutate();
   }
@@ -80,8 +95,13 @@ export default function DatasetDetail() {
             {(dataset.data?.filas_count ?? 0).toLocaleString()} {t("datos.filas")}
           </p>
         </div>
-        <div className="flex gap-2">
-          {puedeEditar && <Button size="sm" onClick={() => navigate("/datos/importar")}>{t("datos.importar")}</Button>}
+        <div className="flex items-center gap-2">
+          {puedeCrearDash && (
+            <Button size="sm" onClick={() => mutDash.mutate()} disabled={mutDash.isPending}>
+              {mutDash.isPending ? t("auth.procesando") : t("dash.generar")}
+            </Button>
+          )}
+          {puedeEditar && <Button size="sm" variant="outline" onClick={() => navigate("/datos/importar")}>{t("datos.importar")}</Button>}
           {puedeEliminar && (
             <button onClick={borrar} className="px-3 text-sm text-error-500 hover:text-error-600">{t("datos.eliminar")}</button>
           )}

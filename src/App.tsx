@@ -84,6 +84,10 @@ import Administracion from "./features/administracion/Administracion";
 import DatosList from "./features/datos/DatosList";
 import ImportWizard from "./features/datos/ImportWizard";
 import DatasetDetail from "./features/datos/DatasetDetail";
+import Inicio from "./features/dashboards/Inicio";
+import DashboardsList from "./features/dashboards/DashboardsList";
+import DashboardPage from "./features/dashboards/DashboardPage";
+import Constructor from "./features/dashboards/Constructor";
 
 export default function App() {
   return (
@@ -99,7 +103,12 @@ export default function App() {
             <Route element={<RequireOrg />}>
           {/* Dashboard Layout */}
           <Route element={<AppLayout />}>
-            <Route index path="/" element={<Ecommerce />} />
+            {/* Inicio ejecutivo + dashboards (Sprint 4) */}
+            <Route index path="/" element={<Inicio />} />
+            <Route path="/dashboards" element={<DashboardsList />} />
+            <Route path="/dashboards/:id" element={<DashboardPage />} />
+            <Route path="/dashboards/:id/editar" element={<Constructor />} />
+            <Route path="/demo-ecommerce" element={<Ecommerce />} />
             <Route path="/analytics" element={<Analytics />} />
             <Route path="/marketing" element={<Marketing />} />
             <Route path="/crm" element={<Crm />} />

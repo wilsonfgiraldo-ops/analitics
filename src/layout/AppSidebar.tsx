@@ -34,6 +34,16 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   {
+    icon: <GridIcon />,
+    name: "Inicio",
+    path: "/",
+  },
+  {
+    icon: <PieChartIcon />,
+    name: "Dashboards",
+    path: "/dashboards",
+  },
+  {
     icon: <TableIcon />,
     name: "Datos",
     path: "/datos",
