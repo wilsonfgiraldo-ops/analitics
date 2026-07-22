@@ -7,8 +7,9 @@ import { useAuth } from "../auth/useAuth";
 import UsuariosPanel from "./UsuariosPanel";
 import EmpresasPanel from "./EmpresasPanel";
 import AuditoriaPanel from "./AuditoriaPanel";
+import PlanPanel from "../facturacion/PlanPanel";
 
-type Tab = "usuarios" | "empresas" | "auditoria";
+type Tab = "usuarios" | "empresas" | "plan" | "auditoria";
 
 export default function Administracion() {
   const { t } = useTranslation();
@@ -30,6 +31,7 @@ export default function Administracion() {
   const tabs: { id: Tab; visible: boolean }[] = [
     { id: "usuarios", visible: true },
     { id: "empresas", visible: true },
+    { id: "plan", visible: true },
     { id: "auditoria", visible: tienePermiso("auditoria.ver") },
   ];
 
@@ -59,6 +61,7 @@ export default function Administracion() {
 
       {tab === "usuarios" && <UsuariosPanel orgNombre={org.data?.nombre ?? ""} />}
       {tab === "empresas" && <EmpresasPanel />}
+      {tab === "plan" && <PlanPanel />}
       {tab === "auditoria" && tienePermiso("auditoria.ver") && <AuditoriaPanel />}
     </>
   );
