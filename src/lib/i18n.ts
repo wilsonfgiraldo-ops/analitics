@@ -23,6 +23,7 @@ const es = {
     magic_link_enviar: "Enviar enlace de acceso al correo",
     magic_link_enviado: "Te enviamos un enlace de acceso. Revisa tu correo.",
     procesando: "Procesando…",
+    eslogan: "Consolida la información de todos tus sistemas y conviértela en decisiones.",
   },
   signin: {
     titulo: "Iniciar sesión",
@@ -211,6 +212,7 @@ const en = {
     magic_link_enviar: "Email me a sign-in link",
     magic_link_enviado: "We sent you a sign-in link. Check your inbox.",
     procesando: "Processing…",
+    eslogan: "Consolidate data from all your systems and turn it into decisions.",
   },
   signin: {
     titulo: "Sign in",
