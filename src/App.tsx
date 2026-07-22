@@ -85,6 +85,7 @@ import DatosList from "./features/datos/DatosList";
 import ImportWizard from "./features/datos/ImportWizard";
 import DatasetDetail from "./features/datos/DatasetDetail";
 import Inicio from "./features/dashboards/Inicio";
+import PowerBIPage from "./features/powerbi/PowerBIPage";
 import DashboardsList from "./features/dashboards/DashboardsList";
 import DashboardPage from "./features/dashboards/DashboardPage";
 import Constructor from "./features/dashboards/Constructor";
@@ -134,6 +135,9 @@ export default function App() {
             {/* Support */}
             <Route path="/support-tickets" element={<TicketList />} />
             <Route path="/support-ticket-reply" element={<TicketReply />} />
+
+            {/* Power BI (Sprint 5) */}
+            <Route path="/powerbi" element={<PowerBIPage />} />
 
             {/* Datos (Sprint 3) */}
             <Route path="/datos" element={<DatosList />} />

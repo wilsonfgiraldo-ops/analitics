@@ -38,6 +38,8 @@
     "clsx": "^2.1.1",
     "flatpickr": "^4.6.13",
     "i18next": "^26.3.4",
+    "powerbi-client": "^2.24.1",
+    "powerbi-client-react": "^2.0.2",
     "prismjs": "^1.30.0",
     "react": "^19.0.0",
     "react-apexcharts": "^1.7.0",

@@ -49,6 +49,11 @@ const navItems: NavItem[] = [
     path: "/datos",
   },
   {
+    icon: <PieChartIcon />,
+    name: "Power BI",
+    path: "/powerbi",
+  },
+  {
     icon: <UserCircleIcon />,
     name: "Administración",
     path: "/administracion",
