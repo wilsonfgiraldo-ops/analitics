@@ -9,6 +9,8 @@ export interface AuthContextValue {
   orgId: string | null;
   rol: string | null;
   permisos: string[];
+  /** Administrador de la plataforma (SOLTEC), por encima de los tenants. */
+  esSuperAdmin: boolean;
   cargando: boolean;
   /** ¿el usuario tiene el permiso en la organización activa? (solo UI; RLS es la autoridad). */
   tienePermiso: (permiso: string) => boolean;

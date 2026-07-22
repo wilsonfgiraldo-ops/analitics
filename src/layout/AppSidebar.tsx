@@ -22,6 +22,7 @@ import {
   UserCircleIcon,
 } from "../icons";
 import { useSidebar } from "../context/SidebarContext";
+import { useAuth } from "../features/auth/useAuth";
 import SidebarWidget from "./SidebarWidget";
 
 type NavItem = {
@@ -29,6 +30,8 @@ type NavItem = {
   icon: React.ReactNode;
   path?: string;
   new?: boolean;
+  /** Solo visible para administradores de la plataforma (SOLTEC). */
+  soloSuperAdmin?: boolean;
   subItems?: { name: string; path: string; pro?: boolean; new?: boolean }[];
 };
 
@@ -57,6 +60,12 @@ const navItems: NavItem[] = [
     icon: <UserCircleIcon />,
     name: "Administración",
     path: "/administracion",
+  },
+  {
+    icon: <BoxCubeIcon />,
+    name: "Plataforma",
+    path: "/plataforma",
+    soloSuperAdmin: true,
   },
   {
     icon: <GridIcon />,
@@ -255,6 +264,12 @@ const AppSidebar: React.FC = () => {
   const isActive = useCallback(
     (path: string) => location.pathname === path,
     [location.pathname]
+  );
+
+  // Las entradas marcadas soloSuperAdmin se ocultan al resto de usuarios.
+  const { esSuperAdmin } = useAuth();
+  const itemsPrincipales = navItems.filter(
+    (i) => !i.soloSuperAdmin || esSuperAdmin
   );
 
   useEffect(() => {
@@ -518,7 +533,7 @@ const AppSidebar: React.FC = () => {
                   <HorizontaLDots className="size-6" />
                 )}
               </h2>
-              {renderMenuItems(navItems, "main")}
+              {renderMenuItems(itemsPrincipales, "main")}
             </div>
             <div>
               <h2

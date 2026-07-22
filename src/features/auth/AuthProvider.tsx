@@ -39,6 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       orgId: claims?.org_id ?? null,
       rol: claims?.rol ?? null,
       permisos,
+      esSuperAdmin: claims?.es_super_admin === true,
       cargando,
       tienePermiso: (permiso: string) => permisos.includes(permiso),
       refrescar: async () => {

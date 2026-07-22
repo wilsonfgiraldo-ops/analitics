@@ -229,6 +229,20 @@ const es = {
     guia_2: "Crear un client secret en Certificates & secrets.",
     guia_3: "En el portal de administración de Power BI, habilitar el acceso de service principals y agregar la app como miembro del workspace.",
   },
+  plataforma: {
+    titulo: "Plataforma",
+    subtitulo: "Empresas registradas en SOLTEC Analytics.",
+    sin_acceso: "Esta sección es solo para administradores de la plataforma.",
+    sin_empresas: "Aún no hay empresas registradas.",
+    empresa: "Empresa",
+    estado: "Estado",
+    usuarios: "Usuarios",
+    datasets: "Datasets",
+    dashboards: "Dashboards",
+    entrar: "Entrar",
+    actual: "Actual",
+    nota_auditoria: "Al entrar a una empresa trabajas dentro de sus mismas reglas de seguridad, y cada acción queda registrada en su bitácora de auditoría.",
+  },
 } as const;
 
 const en = {
@@ -453,6 +467,20 @@ const en = {
     guia_1: "Register an app (Microsoft Entra ID → App registrations) and copy its Tenant ID and Client ID.",
     guia_2: "Create a client secret under Certificates & secrets.",
     guia_3: "In the Power BI admin portal, enable service principal access and add the app as a workspace member.",
+  },
+  plataforma: {
+    titulo: "Platform",
+    subtitulo: "Companies registered in SOLTEC Analytics.",
+    sin_acceso: "This section is for platform administrators only.",
+    sin_empresas: "No companies registered yet.",
+    empresa: "Company",
+    estado: "Status",
+    usuarios: "Users",
+    datasets: "Datasets",
+    dashboards: "Dashboards",
+    entrar: "Enter",
+    actual: "Current",
+    nota_auditoria: "When you enter a company you work under its own security rules, and every action is recorded in its audit log.",
   },
 } as const;
 
