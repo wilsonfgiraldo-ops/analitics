@@ -23,7 +23,6 @@ import {
 } from "../icons";
 import { useSidebar } from "../context/SidebarContext";
 import { useAuth } from "../features/auth/useAuth";
-import SidebarWidget from "./SidebarWidget";
 
 type NavItem = {
   name: string;
@@ -32,40 +31,23 @@ type NavItem = {
   new?: boolean;
   /** Solo visible para administradores de la plataforma (SOLTEC). */
   soloSuperAdmin?: boolean;
+  /** Entrada real del producto. Las del template quedan ocultas del menú. */
+  producto?: boolean;
   subItems?: { name: string; path: string; pro?: boolean; new?: boolean }[];
 };
 
 const navItems: NavItem[] = [
-  {
-    icon: <GridIcon />,
-    name: "Inicio",
-    path: "/",
-  },
-  {
-    icon: <PieChartIcon />,
-    name: "Dashboards",
-    path: "/dashboards",
-  },
-  {
-    icon: <TableIcon />,
-    name: "Datos",
-    path: "/datos",
-  },
-  {
-    icon: <PieChartIcon />,
-    name: "Power BI",
-    path: "/powerbi",
-  },
-  {
-    icon: <UserCircleIcon />,
-    name: "Administración",
-    path: "/administracion",
-  },
+  { icon: <GridIcon />, name: "Inicio", path: "/", producto: true },
+  { icon: <PieChartIcon />, name: "Dashboards", path: "/dashboards", producto: true },
+  { icon: <TableIcon />, name: "Datos", path: "/datos", producto: true },
+  { icon: <PieChartIcon />, name: "Power BI", path: "/powerbi", producto: true },
+  { icon: <UserCircleIcon />, name: "Administración", path: "/administracion", producto: true },
   {
     icon: <BoxCubeIcon />,
     name: "Plataforma",
     path: "/plataforma",
     soloSuperAdmin: true,
+    producto: true,
   },
   {
     icon: <GridIcon />,
@@ -266,10 +248,10 @@ const AppSidebar: React.FC = () => {
     [location.pathname]
   );
 
-  // Las entradas marcadas soloSuperAdmin se ocultan al resto de usuarios.
+  // Solo entradas reales del producto; las soloSuperAdmin, además, restringidas.
   const { esSuperAdmin } = useAuth();
   const itemsPrincipales = navItems.filter(
-    (i) => !i.soloSuperAdmin || esSuperAdmin
+    (i) => i.producto && (!i.soloSuperAdmin || esSuperAdmin)
   );
 
   useEffect(() => {
@@ -535,41 +517,8 @@ const AppSidebar: React.FC = () => {
               </h2>
               {renderMenuItems(itemsPrincipales, "main")}
             </div>
-            <div>
-              <h2
-                className={`mb-4 text-xs uppercase flex leading-[20px] text-gray-400 ${
-                  !isExpanded && !isHovered
-                    ? "xl:justify-center"
-                    : "justify-start"
-                }`}
-              >
-                {isExpanded || isHovered || isMobileOpen ? (
-                  "Support"
-                ) : (
-                  <HorizontaLDots className="size-6" />
-                )}
-              </h2>
-              {renderMenuItems(supportItems, "support")}
-            </div>
-            <div>
-              <h2
-                className={`mb-4 text-xs uppercase flex leading-[20px] text-gray-400 ${
-                  !isExpanded && !isHovered
-                    ? "xl:justify-center"
-                    : "justify-start"
-                }`}
-              >
-                {isExpanded || isHovered || isMobileOpen ? (
-                  "Others"
-                ) : (
-                  <HorizontaLDots className="size-6" />
-                )}
-              </h2>
-              {renderMenuItems(othersItems, "others")}
-            </div>
           </div>
         </nav>
-        {isExpanded || isHovered || isMobileOpen ? <SidebarWidget /> : null}
       </div>
     </aside>
   );

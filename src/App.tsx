@@ -87,6 +87,7 @@ import DatasetDetail from "./features/datos/DatasetDetail";
 import Inicio from "./features/dashboards/Inicio";
 import PowerBIPage from "./features/powerbi/PowerBIPage";
 import Plataforma from "./features/plataforma/Plataforma";
+import PerfilPage from "./features/perfil/Perfil";
 import DashboardsList from "./features/dashboards/DashboardsList";
 import DashboardPage from "./features/dashboards/DashboardPage";
 import Constructor from "./features/dashboards/Constructor";
@@ -136,6 +137,9 @@ export default function App() {
             {/* Support */}
             <Route path="/support-tickets" element={<TicketList />} />
             <Route path="/support-ticket-reply" element={<TicketReply />} />
+
+            {/* Perfil del usuario (nombre y foto) */}
+            <Route path="/perfil" element={<PerfilPage />} />
 
             {/* Consola de plataforma (súper administradores de SOLTEC) */}
             <Route path="/plataforma" element={<Plataforma />} />

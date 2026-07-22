@@ -267,6 +267,17 @@ const es = {
     rec_empresas: "Empresas",
     rec_pbi_reportes: "Reportes Power BI",
   },
+  perfil: {
+    titulo: "Mi perfil",
+    nombre: "Nombre completo",
+    guardar: "Guardar cambios",
+    guardado: "Perfil actualizado.",
+    cambiar_foto: "Cambiar foto",
+    foto_actualizada: "Foto actualizada.",
+    foto_nota: "PNG, JPG o WEBP. Máximo 2 MB.",
+    editar: "Mi perfil",
+    super_admin: "Súper administrador",
+  },
 } as const;
 
 const en = {
@@ -529,6 +540,17 @@ const en = {
     rec_fuentes: "Data sources",
     rec_empresas: "Companies",
     rec_pbi_reportes: "Power BI reports",
+  },
+  perfil: {
+    titulo: "My profile",
+    nombre: "Full name",
+    guardar: "Save changes",
+    guardado: "Profile updated.",
+    cambiar_foto: "Change photo",
+    foto_actualizada: "Photo updated.",
+    foto_nota: "PNG, JPG or WEBP. Max 2 MB.",
+    editar: "My profile",
+    super_admin: "Super administrator",
   },
 } as const;
 
