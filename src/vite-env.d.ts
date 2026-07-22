@@ -7,6 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_ANON_KEY: string;
   /** Entorno lógico de la app: 'local' | 'staging' | 'production'. */
   readonly VITE_APP_ENV?: "local" | "staging" | "production";
+  /** Proveedores OAuth habilitados, separados por coma (ej. "google,azure"). */
+  readonly VITE_OAUTH_PROVIDERS?: string;
 }
 
 interface ImportMeta {

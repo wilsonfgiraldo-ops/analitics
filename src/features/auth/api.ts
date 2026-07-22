@@ -1,6 +1,18 @@
 import { supabase } from "../../lib/supabaseClient";
+import { env } from "../../lib/env";
 import { ok, err, type Result } from "../../lib/result";
 import type { NuevaOrganizacion, OrgResumen, ProveedorOAuth } from "./types";
+
+/**
+ * Proveedores OAuth que deben mostrarse en la UI. Se controlan por configuración
+ * (VITE_OAUTH_PROVIDERS) para no ofrecer botones que Supabase rechazaría con
+ * "Unsupported provider: provider is not enabled".
+ */
+export function proveedoresOAuth(): ProveedorOAuth[] {
+  return env.VITE_OAUTH_PROVIDERS.split(",")
+    .map((p) => p.trim().toLowerCase())
+    .filter((p): p is ProveedorOAuth => p === "google" || p === "azure");
+}
 
 // Capa de acceso a Supabase Auth + RPCs de identidad. Todas las funciones
 // retornan Result (convención Soltec): no lanzan por errores esperados.

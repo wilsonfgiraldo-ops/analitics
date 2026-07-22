@@ -16,6 +16,14 @@ const esquema = z.object({
   VITE_APP_ENV: z
     .enum(["local", "staging", "production"])
     .default("local"),
+  /**
+   * Proveedores OAuth habilitados, separados por coma (ej. "google,azure").
+   * Vacío = se ocultan los botones sociales. Debe coincidir con los proveedores
+   * realmente activados en Supabase → Authentication → Providers; si se muestra
+   * un botón cuyo proveedor no está activo, Supabase responde
+   * "Unsupported provider: provider is not enabled".
+   */
+  VITE_OAUTH_PROVIDERS: z.string().optional().default(""),
 });
 
 function cargarEnv() {
