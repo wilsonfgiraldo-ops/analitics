@@ -103,12 +103,50 @@ export async function actualizarCampo(
   return error ? err(error.message) : ok(undefined);
 }
 
-export async function muestraDataset(datasetId: string): Promise<Result<Record<string, unknown>[]>> {
+/** Filtro simple por columna (contiene, insensible a mayúsculas). */
+export interface FiltroColumna {
+  campo: string;
+  valor: string;
+}
+
+export async function muestraDataset(
+  datasetId: string,
+  filtros: FiltroColumna[] = [],
+): Promise<Result<Record<string, unknown>[]>> {
   const { data, error } = await supabase.rpc("muestra_dataset", {
     p_dataset: datasetId,
-    p_limite: 50,
+    p_limite: 100,
+    p_filtros: filtros.filter((f) => f.valor.trim() !== ""),
   });
   return error ? err(error.message) : ok((data ?? []) as Record<string, unknown>[]);
+}
+
+// --- Historial de cargas ----------------------------------------------------
+export interface Carga {
+  id: string;
+  dataset_id: string;
+  dataset: string;
+  archivo: string;
+  estado: string;
+  filas_leidas: number;
+  filas_cargadas: number;
+  filas_error: number;
+  usuario: string;
+  iniciado_en: string;
+  terminado_en: string | null;
+}
+
+export async function historialCargas(datasetId?: string): Promise<Result<Carga[]>> {
+  const { data, error } = await supabase.rpc("historial_cargas", {
+    p_dataset: datasetId ?? null,
+  });
+  return error ? err(error.message) : ok((data ?? []) as Carga[]);
+}
+
+/** Deshace una carga: borra las filas que introdujo. Requiere datos.eliminar. */
+export async function eliminarCarga(ejecucionId: string): Promise<Result<number>> {
+  const { data, error } = await supabase.rpc("eliminar_carga", { p_ejecucion: ejecucionId });
+  return error ? err(error.message) : ok((data as number) ?? 0);
 }
 
 export async function listarErrores(ejecucionId: string): Promise<Result<ErrorFila[]>> {

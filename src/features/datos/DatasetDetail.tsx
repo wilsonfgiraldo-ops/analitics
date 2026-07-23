@@ -4,8 +4,10 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import PageMeta from "../../components/common/PageMeta";
 import Button from "../../components/ui/button/Button";
 import { useAuth } from "../auth/useAuth";
+import { useState } from "react";
 import { listarCampos, muestraDataset, actualizarCampo, eliminarDataset, listarDatasets } from "./api";
 import { autogenerarDashboard } from "../dashboards/api";
+import HistorialCargas from "./HistorialCargas";
 import { TIPOS_CAMPO, type Campo } from "./types";
 
 export default function DatasetDetail() {
@@ -15,8 +17,10 @@ export default function DatasetDetail() {
   const qc = useQueryClient();
   const { orgId, tienePermiso } = useAuth();
   const puedeEditar = tienePermiso("datos.importar");
-  const puedeEliminar = tienePermiso("fuentes.gestionar");
+  const puedeEliminar = tienePermiso("datos.eliminar");
   const puedeCrearDash = tienePermiso("dashboards.crear");
+  // Filtros por columna sobre la muestra de datos.
+  const [filtros, setFiltros] = useState<Record<string, string>>({});
 
   const dataset = useQuery({
     queryKey: ["datasets"],
@@ -38,9 +42,10 @@ export default function DatasetDetail() {
   });
 
   const muestra = useQuery({
-    queryKey: ["muestra", id],
+    queryKey: ["muestra", id, filtros],
     queryFn: async () => {
-      const r = await muestraDataset(id);
+      const lista = Object.entries(filtros).map(([campo, valor]) => ({ campo, valor }));
+      const r = await muestraDataset(id, lista);
       if (!r.ok) throw new Error(r.error);
       return r.value;
     },
@@ -155,6 +160,18 @@ export default function DatasetDetail() {
         <table className="w-full text-sm">
           <thead className="text-left text-gray-500 bg-gray-50 dark:bg-white/5 dark:text-gray-400">
             <tr>{claves.map((k) => <th key={k} className="px-4 py-2 whitespace-nowrap">{k}</th>)}</tr>
+            <tr>
+              {claves.map((k) => (
+                <th key={k} className="px-2 pb-2">
+                  <input
+                    value={filtros[k] ?? ""}
+                    onChange={(e) => setFiltros((p) => ({ ...p, [k]: e.target.value }))}
+                    placeholder={t("datos.filtrar")}
+                    className="w-full h-8 px-2 text-xs font-normal border border-gray-300 rounded bg-transparent dark:border-gray-700 dark:text-white/90"
+                  />
+                </th>
+              ))}
+            </tr>
           </thead>
           <tbody className="text-gray-700 dark:text-gray-300">
             {muestra.data?.length === 0 && (
@@ -167,6 +184,11 @@ export default function DatasetDetail() {
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Historial de cargas */}
+      <div className="mt-10">
+        <HistorialCargas datasetId={id} />
       </div>
     </>
   );

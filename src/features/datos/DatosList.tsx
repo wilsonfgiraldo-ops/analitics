@@ -7,6 +7,8 @@ import { useAuth } from "../auth/useAuth";
 import Input from "../../components/form/input/InputField";
 import Button from "../../components/ui/button/Button";
 import { listarDatasets, crearDataset } from "./api";
+import { PLANTILLAS, descargarPlantilla } from "./plantillas";
+import HistorialCargas from "./HistorialCargas";
 
 export default function DatosList() {
   const { t } = useTranslation();
@@ -89,6 +91,28 @@ export default function DatosList() {
             </p>
           </Link>
         ))}
+      </div>
+
+      {/* Plantillas de ejemplo para carga masiva */}
+      <div className="p-5 mt-10 border border-gray-200 rounded-2xl dark:border-gray-800">
+        <h2 className="font-medium text-gray-800 dark:text-white/90">{t("datos.plantillas")}</h2>
+        <p className="mt-1 mb-4 text-sm text-gray-500 dark:text-gray-400">{t("datos.plantillas_nota")}</p>
+        <div className="flex flex-wrap gap-3">
+          {PLANTILLAS.map((p) => (
+            <button
+              key={p.id}
+              onClick={() => descargarPlantilla(p)}
+              className="px-4 py-2 text-sm transition border border-gray-300 rounded-lg text-gray-700 hover:border-brand-400 hover:text-brand-500 dark:border-gray-700 dark:text-gray-300"
+            >
+              ⬇ {t(`datos.plantilla_${p.id}`, p.id)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Historial global de cargas */}
+      <div className="mt-10">
+        <HistorialCargas />
       </div>
     </>
   );
